@@ -1,0 +1,366 @@
+<!DOCTYPE html>
+<html lang="sl">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>LSPD priročnik</title>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Barlow+Condensed:wght@600;700&family=Barlow:wght@400;500;700&display=swap">
+<style>
+:root{--bg:#f1f2f4;--surface:#fff;--ink:#14213a;--muted:#55627a;--line:#d3d8e0;--navy:#0f2142;--gold:#b8921f;--red:#b3261e;--hl:#ffe9a6;
+box-sizing:border-box;padding-top:env(safe-area-inset-top,0px);padding-bottom:env(safe-area-inset-bottom,0px)}
+@media (prefers-color-scheme:dark){:root:not([data-theme="light"]){color-scheme:dark;--bg:#0b1424;--surface:#12203a;--ink:#e8ecf4;--muted:#9aa8c2;--line:#26375a;--navy:#060d1b;--gold:#e0b84a;--red:#ff7b72;--hl:#5a4a10}}
+:root[data-theme="dark"]{color-scheme:dark;--bg:#0b1424;--surface:#12203a;--ink:#e8ecf4;--muted:#9aa8c2;--line:#26375a;--navy:#060d1b;--gold:#e0b84a;--red:#ff7b72;--hl:#5a4a10}
+*{box-sizing:border-box}
+html{scroll-behavior:smooth;scroll-padding-top:calc(env(safe-area-inset-top,0px) + 16px)}
+body{margin:0;background:var(--bg);color:var(--ink);font:400 17px/1.6 Barlow,system-ui,Arial,sans-serif}
+.layout{display:grid;grid-template-columns:270px minmax(0,1fr);min-height:100vh}
+aside{background:var(--navy);color:#e8ecf4;padding:24px 18px;position:sticky;top:0;height:100vh;overflow-y:auto;align-self:start;padding-top:calc(24px + env(safe-area-inset-top,0px))}
+aside h1{font:700 30px/1 "Barlow Condensed",sans-serif;margin:0 0 4px;letter-spacing:.02em}
+aside p{margin:0 0 16px;color:#9fb0cf;font-size:14px}
+#q{width:100%;padding:9px 11px;border-radius:4px;border:1px solid #31456e;background:#0a1730;color:#fff;font:inherit;font-size:15px;margin-bottom:14px}
+#q::placeholder{color:#7f92b6}
+nav a{display:block;padding:6px 10px;margin:1px 0;color:#cfd9ee;text-decoration:none;border-left:3px solid transparent;font-size:15px}
+nav a:hover,nav a:focus-visible{border-left-color:var(--gold);background:#16294d;color:#fff;outline:none}
+nav a.off{display:none}
+main{padding:40px clamp(16px,4vw,56px) 80px;max-width:960px}
+.hero{border-bottom:4px solid var(--gold);padding-bottom:22px;margin-bottom:8px}
+.hero h2{font:700 clamp(34px,6vw,58px)/1 "Barlow Condensed",sans-serif;margin:0 0 12px}
+section{background:var(--surface);border:1px solid var(--line);border-left:5px solid var(--navy);padding:22px clamp(16px,3vw,32px);margin:22px 0;border-radius:3px}
+section h2{font:700 30px/1.1 "Barlow Condensed",sans-serif;margin:0 0 12px;letter-spacing:.01em}
+section h3{font:700 20px/1.2 "Barlow Condensed",sans-serif;margin:22px 0 6px}
+section p{margin:0 0 10px;max-width:72ch}
+ol,ul{padding-left:22px;margin:6px 0 10px}
+li{margin:5px 0;max-width:72ch}
+.warn{color:var(--red);font-weight:500}
+.hidden{display:none}
+mark{background:var(--hl);color:inherit;padding:0 2px}
+.empty{padding:30px;text-align:center;color:var(--muted)}
+.tier{border-left:4px solid var(--gold);padding:2px 0 2px 14px;margin:14px 0}
+.tier.t3{border-left-color:var(--red)}
+.tier h3{margin-top:0}
+pre{background:var(--bg);border:1px solid var(--line);padding:14px;overflow-x:auto;font:14px/1.5 ui-monospace,Consolas,monospace;border-radius:3px;margin:8px 0}
+.pyr{display:grid;grid-template-columns:minmax(220px,300px) 1fr;gap:28px;align-items:start}
+.tri{display:flex;flex-direction:column;align-items:center;gap:3px}
+.tri button{font:700 15px "Barlow Condensed",sans-serif;border:0;color:#fff;padding:9px 4px;cursor:pointer;background:#3a4a6b;clip-path:polygon(var(--c) 0,calc(100% - var(--c)) 0,calc(100% - var(--d)) 100%,var(--d) 100%);width:var(--w);letter-spacing:.03em}
+.tri button[aria-pressed="true"]{background:var(--gold);color:#14213a}
+.tri button:focus-visible{outline:3px solid var(--ink)}
+.lvl{display:none}.lvl.on{display:block}
+.lvl h3{margin-top:0}
+.all li{margin:10px 0}
+#top{position:fixed;right:max(16px,env(safe-area-inset-right,0px));bottom:calc(16px + env(safe-area-inset-bottom,0px));background:var(--navy);color:#fff;border:1px solid var(--gold);border-radius:3px;padding:8px 12px;font:inherit;font-size:14px;cursor:pointer}
+.ban{border:2px solid var(--red);border-radius:3px;padding:4px 16px 8px;margin:18px 0 4px}
+.ban h3{color:var(--red);margin-top:12px}
+.unis{display:grid;grid-template-columns:repeat(auto-fit,minmax(230px,1fr));gap:12px;margin:8px 0 14px}
+.uni{display:flex;gap:12px;align-items:center;border:1px solid var(--line);padding:10px 12px;border-radius:3px;line-height:1.35}
+.sw{flex:0 0 44px;height:44px;border-radius:3px;border:1px solid var(--line)}
+.codes{display:grid;gap:8px;margin:8px 0;max-width:560px}
+.code{display:grid;grid-template-columns:1fr auto auto;gap:14px;align-items:center;border:1px solid var(--line);border-left:4px solid var(--gold);padding:8px 12px;border-radius:3px}
+.code code{font:600 16px ui-monospace,Consolas,monospace;user-select:all}
+.cp{font:inherit;font-size:14px;background:var(--navy);color:#fff;border:1px solid var(--gold);border-radius:3px;padding:3px 10px;cursor:pointer}
+@media (max-width:820px){.layout{grid-template-columns:1fr}aside{position:static;height:auto}nav{display:flex;flex-wrap:wrap;gap:4px}nav a{border:1px solid #31456e;border-radius:3px;padding:4px 9px;font-size:14px}.pyr{grid-template-columns:1fr}}
+@media print{aside,#top{display:none}.layout{display:block}section{break-inside:avoid}}
+</style>
+</head>
+<body>
+<div class="layout">
+<aside>
+<h1>LSPD priročnik</h1>
+<p>Los Santos Police Department</p>
+<input id="q" type="search" placeholder="Išči po priročniku" aria-label="Išči po priročniku" autocomplete="off">
+<nav id="nav"></nav>
+</aside>
+<main id="main">
+<div class="hero" id="uvod">
+<h2>Los Santos Police Department</h2>
+<p>Mestna policijska služba, zadolžena za varnost prebivalcev Los Santosa in ohranjanje javnega reda. Policisti LSPD vsakodnevno patruljirajo po ulicah mesta, se odzivajo na klice na pomoč, preiskujejo kazniva dejanja ter skrbijo, da zakon velja za vse enako.</p>
+<p>Z značko na prsih in prisego služenja skupnosti člani LSPD predstavljajo red, disciplino in zaščito mesta. Njihovo delo temelji na pogumu, profesionalnosti in sodelovanju, saj se vsak dan soočajo z novimi izzivi pri zaščiti državljanov in preprečevanju kriminala.</p>
+<p><strong>LSPD stoji kot simbol varnosti v Los Santosu – vedno pripravljen služiti in varovati.</strong></p>
+</div>
+
+<section id="splosna" data-t="Splošna pravila">
+<h2>Splošna pravila</h2>
+<ol>
+<li><strong>Spoštovanje hierarhije</strong> – višji čin ima zadnjo besedo, ne delujete na lastno pest.</li>
+<li><strong>Timsko delo</strong> – brez njega ni taktične enote, solo delovanja se ne dopušča.</li>
+<li><strong>Nudenje pomoči</strong> – vsakemu t.i. soborcu nudimo pomoč, nikogar ne puščamo za seboj.</li>
+<li><strong>Ne razkrivamo informacij</strong> – vsi podatki znotraj LSPD so strogo zaupni, vsako deljenje teh podatkov je prekršek.</li>
+<li><strong>Profesionalizem</strong> – vsaka naloga se izvaja, kot da je tvoja zadnja, na najvišji meri profesionalizma in discipline.</li>
+<li><strong>Nošenje uniform</strong> – nosite, kar vam je dano.</li>
+<li><strong>Uporaba vozil</strong> – specialna vozila se uporabljajo izključno za taktične namene.</li>
+<li><strong>Hramba orožja</strong> – orožja se ne pušča na lahko dostopnem mestu nezastraženega (npr. odklenjen avto).</li>
+<li><strong>MDT</strong> – MDT sistem se mora ustrezno ter dosledno izpolnjevati.</li>
+</ol>
+</section>
+
+<section id="zakonodaja" data-t="Spoštovanje zakonodaje">
+<h2>Spoštovanje zakonodaje</h2>
+<p>Los Santos Police Department (LSPD) pri svojem delu vedno deluje v skladu z veljavno zakonodajo mesta Los Santos. Vsak policist je dolžan spoštovati zakone, postopke in pravice vseh državljanov.</p>
+<p>Upoštevanje zakonodaje je temelj policijskega dela, saj zagotavlja pravičnost, profesionalnost in zaupanje skupnosti. Člani LSPD so zato zavezani, da pri vsaki intervenciji, preiskavi ali postopku ravnajo zakonito, odgovorno in nepristransko.</p>
+</section>
+
+<section id="coc" data-t="Chain of Command">
+<h2>Chain of Command</h2>
+<p><strong>Hierarhija v policiji je ključni del organizacije</strong> in učinkovitega delovanja oddelka. Vsak član policije ima določen čin in vlogo, ki prinaša določene odgovornosti, pristojnosti ter dolžnost spoštovanja nadrejenim.</p>
+<p>Sistem hierarhije omogoča jasno razdelitev nalog, boljšo komunikacijo ter urejeno vodenje operacij na terenu. <strong>Policisti so dolžni upoštevati ukaze svojih nadrejenih (brez ugovorov)</strong>, ti pa so odgovorni za vodenje, nadzor in usmerjanje svojih enot.</p>
+<p>Takšna struktura zagotavlja red, disciplino in profesionalno delovanje policije pri vseh nalogah, od vsakodnevnih patrulj do zahtevnejših intervencij.</p>
+</section>
+
+<section id="pp" data-t="Hišni red na PP">
+<h2>Hišni red na PP</h2>
+<ul>
+<li>Na PP morajo biti vsa vozila parkirana, ter ugasnjena in zaklenjena, kadar niso v uporabi.</li>
+<li>Policijski prostori morajo biti zaklenjeni.</li>
+<li>Civilisti ne smejo sami pohajati na PP.</li>
+<li>Vedno preden sprejmete civilista v notranje prostore PP, se mora identificirati, z nekim osebnim dokumentom. Kakršno koli slikanje, snemanje… s strani civilista v notranjih prostorih PP je prepovedano.</li>
+<li>Orožarna je zaprti del PP, do katere ima dostop le Command in High Command.</li>
+</ul>
+</section>
+
+<section id="javni-red" data-t="Javni red">
+<h2>Javni red</h2>
+<ul>
+<li>Policijska vozila, nikoli ne puščajte sami po mestu.</li>
+<li>Kadar ste na dolžnosti, ste vedno oblečeni činu primerno oz. frakciji (odvisno od dela, ki ga tisti moment delate).</li>
+<li>Vedno upoštevajte CPP.</li>
+<li>Vozila nikoli ne puščajte odklenjenega.</li>
+<li>Policist nikoli ne sme nositi težjega orožja na hrbtu, razen če pride do intervencije ali drugih situacij, za katere se potrebuje težje orožje. (Npr. strelski obračun, racija…)</li>
+<li>Kadar ste na dolžnosti se ne npr. zadržuje v eni gostilni na piru oz. na dolžnosti se ne lenari.</li>
+</ul>
+</section>
+
+<section id="codex" data-t="Codex oblačil">
+<h2>Codex oblačil</h2>
+<h3>Kodeks oblačenja (Dress Code)</h3>
+<p>Vsi pripadniki LSPD morajo med opravljanjem službe nositi predpisano uniformo glede na čin, frakcijo in dolžnost. Neprimerna ali neuradna oblačila med službo niso dovoljena.</p>
+<h3>Barve uniform</h3>
+<div class="unis">
+<div class="uni"><i class="sw" style="background:#1f4fa8"></i><div><strong>Splošna policija</strong><br>modra</div></div>
+<div class="uni"><i class="sw" style="background:#111"></i><div><strong>Internal Affairs, Command in SWAT</strong><br>črna</div></div>
+<div class="uni"><i class="sw" style="background:#d9dde3"></i><div><strong>CID</strong><br>sivkasto/bela</div></div>
+<div class="uni"><i class="sw" style="background:linear-gradient(90deg,#111 33%,#777 33% 66%,#fff 66%)"></i><div><strong>Pursuit</strong><br>črno/sivo/bela</div></div>
+<div class="uni"><i class="sw" style="background:#4a8be0"></i><div><strong>Academy</strong><br>modra</div></div>
+</div>
+<h3>Spremembe uniforme</h3>
+<p>Spreminjanje uniforme je nedovoljeno. Dovoljene so le malenkosti, npr. očala, ura ipd.</p>
+<h3>Sestanki</h3>
+<p>Na sestankih se vedno nosi uradna uniforma. Kode za posamezen čin so navedene spodaj.</p>
+<div class="codes">
+<div class="code"><span>Kadet</span><code>TqDybs9vh_</code><button type="button" class="cp">Kopiraj</button></div>
+<div class="code"><span>Officer</span><code>bEBd2-mchw</code><button type="button" class="cp">Kopiraj</button></div>
+<div class="code"><span>Senior Officer</span><code>JlEV3Of0a4</code><button type="button" class="cp">Kopiraj</button></div>
+<div class="code"><span>Corpral Officer</span><code>LdzqJruWsz</code><button type="button" class="cp">Kopiraj</button></div>
+</div>
+</section>
+
+<section id="prometna" data-t="Prometna patrulja">
+<h2>Prometna patrulja</h2>
+<p>Vsak policist kateri ne opravlja pisarniškega dela se kdaj odloči, da odide na prometno patruljo. V skladu s priročnikom je zaželena patrulja v dvojicah, kadar je v mestu manj kot 10 policistov ni obvezna, kadar pa je več pa je obvezna.</p>
+<p>Sepravi ko pridete na izmeno, in ko javite po radiu, da ste na dolžnosti, je vaša naloga, da po radio zvezi vprašate, če je katera enota na voljo. V primeru, da odgovora ne pridobite poskusite ponovno, v primeru da pa noben od policistov ni prost lahko za čas dokler kateri od policistov ne bo prost na patruljo odidete samostojno.</p>
+<p>Pomnite, da med prometnimi patruljami ponavadi ne nosimo neprebojnih jopičev razen v primeru, da se odzivamo na nek incident ipd..</p>
+</section>
+
+<section id="postopki" data-t="Policijski postopki">
+<h2>Policijski postopki</h2>
+<h3>Kontrola prometa</h3>
+<ol>
+<li>Ustavljanje na varnem mestu.</li>
+<li>Sporočanje po radiu (enota, opis vozila, lokacija, št. oseb, registrska, obvezna oprema).</li>
+<li>Pregled dokumentov.</li>
+<li>Pisanje denarne kazni (če je potrebno).</li>
+<li>Poslovitev od osebe (<span class="warn">pri tem osebo seznanite da lahko spelje šele ko ugasnete lučke</span>).</li>
+</ol>
+<h3>Obravnava osebe</h3>
+<ol>
+<li>Varnostni pregled pred vstopom v celice.</li>
+<li>Slikanje osebe na MUGSHOT.</li>
+<li>Pospremitev osebe do celic, preverjanje predhodne zgodovine in relevantne podatke.</li>
+<li>Preverjanje in pisanje kazni zoper osebe.</li>
+<li>Vse ilegalne predmete ali predmete, ki so bili uporabljeni v kaznivem dejanju se da v trezor.</li>
+<li>Transport osebe.</li>
+<li>Zabeleži vse postopke in ukrepe v uradni dokumentaciji.</li>
+</ol>
+</section>
+
+<section id="zaseg" data-t="Zaseg stvari">
+<h2>Zaseg stvari</h2>
+<p>Vsi policisti so dolžni pravilno shranjevati zaplenjene predmete. Stvari, ki policist zavzame civilistu, ki so ilegalna, so bila uporabljena v kaznivem dejanju…, se da v trezor na PP. Številka trezorja je poljubna 4 mestna številka, ki pa mora ob izvedeni obravnavi biti <strong>obvezno zapisana.</strong></p>
+<p>Vse stvari od osebe, ki so za osebno uporabo npr. telefon, radio pa oseba shrani v svojo osebno omarico, preden začne služiti kazen, do katere pride po odslužene kazni.</p>
+</section>
+
+<section id="garaza" data-t="Garažna hiša">
+<h2>Garažna hiša</h2>
+<h3>Raba in uporaba službenih vozil</h3>
+<p>Vsak policist je osebno odgovoren za službeno vozilo, ki mu je dodeljeno. Policijska vozila se nahajajo v osebnih garažah policistov, zato ste dolžni skrbeti za njihovo tehnično brezhibnost, urejenost in pravilno uporabo.</p>
+<ul>
+<li>Vozila morajo imeti vedno ustrezne in pravilne predelave glede na svoj namen uporabe.</li>
+<li>Tehnične predelave morajo biti primerne policijski službi in ne smejo negativno vplivati na varnost ali delovanje vozila.</li>
+<li>Kozmetične predelave in zunanji videz vozila morajo biti profesionalni in primerni za policijo. Nepotrebni spojlerji, neprimerne barve in druge pretirane predelave niso dovoljene.</li>
+<li>Policist je dolžan vozilo redno vzdrževati, čistiti in ga po uporabi vrniti v ustrezno stanje.</li>
+<li>Službenih vozil ni dovoljeno uporabljati za zasebne namene ali aktivnosti, ki niso povezane s policijskim delom.</li>
+</ul>
+<h3>Nemarkirana vozila</h3>
+<p>Uporaba nemarkiranih policijskih vozil je dovoljena izključno pripadnikom enot SWAT, CID, IA ter Commandu policije. Ostalim policistom je uporaba brez izrecnega dovoljenja prepovedana.</p>
+<h3>Evidenca vozil</h3>
+<p>Ob prevzemu vozila Command policije opravi uradni zapisnik, ki vsebuje ime policista, model vozila in registrsko številko. Za vsako vozilo mora biti jasno določeno, kdo je njegov odgovorni uporabnik.</p>
+<h3>Dovoljene garaže</h3>
+<p>Seznam dovoljenih garaž za policijska vozila je objavljen na zasebnem policijskem strežniku. Policisti so dolžni uporabljati izključno odobrene garaže.</p>
+<div class="ban"><h3>Strogo prepovedano</h3>
+<p><strong>Razdajanje oziroma posojanje službenih vozil drugim policistom je strogo prepovedano!</strong> Vozilo je dodeljeno posameznemu policistu in ga ta ne sme samovoljno predajati drugim.</p>
+<p>Če vam dodeljeno vozilo ne ustreza, ga preprosto vrnete Commandu policije, ki poskrbi za morebitno zamenjavo. O dodelitvi vozil odloča izključno Command policije.</p></div>
+</section>
+
+<section id="zaplemba" data-t="Zaplemba vozil">
+<h2>Zaplemba vozil</h2>
+<p>Zaplemba vozila se izvede v skladu s policijskimi postopki in veljavnimi pravili oddelka.</p>
+<p>Vozilo mora biti praviloma odstranjeno s strani pooblaščenega mehanika, ki je član mehanične službe s sklenjeno pogodbo s policijsko enoto (PD), ter odpeljano na uradno policijsko zaplembo.</p>
+<p>V primeru, da mehanik ni na voljo, se lahko vozilo zapleni tudi na daljavo (t. i. „po zraku“) oziroma se na vozilu pusti ustrezno obvestilo (listek) o zaplembi.</p>
+<p>Vse stroške, povezane s pridobitvijo oziroma prevzemom zaplenjenega vozila, krije lastnik oziroma odgovorna oseba sama.</p>
+</section>
+
+<section id="disciplinski" data-t="Disciplinski postopki">
+<h2>Disciplinski postopki</h2>
+<div class="tier"><h3>Disciplinska (1A)</h3>
+<ul><li>Neurejena uniforma ali neurejeno, umazano ter poškodovano službeno vozilo.</li>
+<li>Neizpolnjevanje ali površno izpolnjevanje službene dokumentacije in poročil; neupoštevanje splošnih navodil nadrejenega.</li></ul></div>
+<div class="tier"><h3>Disciplinska (2A)</h3>
+<ul><li>Neupravičena uporaba prisilnih sredstev ali službenega orožja.</li>
+<li>Neupoštevanje verige poveljevanja (Chain of Command).</li>
+<li>Zapustitev aktivne intervencije ali taktične situacije brez predhodnega dovoljenja.</li>
+<li>Neprimeren, žaljiv ali neprofesionalen odnos do občanov zvezne države San Andreas.</li>
+<li>Razkrivanje internih informacij, taktike ali operativnih načrtov Departmenta nepooblaščenim osebam.</li></ul></div>
+<div class="tier t3"><h3>Disciplinska (3A) – takojšnja odpoved</h3>
+<ul><li>Korupcija, podkupovanje, ponarejanje uradnih dokumentov, poročil ali dokazov.</li>
+<li>Sodelovanje s kriminalnimi združbami, posredovanje zaupnih podatkov ali zloraba službenega položaja za lastno korist.</li>
+<li>Večkratna in namerna neposlušnost ter kljubovanje Command-u.</li></ul></div>
+<h3>Izrečena disciplinska se lahko izniči iz evidence pod naslednjimi pogoji</h3>
+<ul><li>Po preteku 10 dni od izreka, v kolikor zaposleni v tem času ni storil novih kršitev.</li>
+<li>Po uspešno opravljenem dodatnem disciplinskem usposabljanju ali</li>
+<li>Po izredni odločitvi članov High Command-a.</li></ul>
+</section>
+
+<section id="mdt" data-t="Pisanje MDT-ja">
+<h2>Pisanje MDT-ja</h2>
+<p>Vsak policist, ki je zaposlen v policijski upravi, mora izpolnjevati tudi dolžnost za evidencijo najrazličnejših stvari. Dokumentacija je ključna za transparentnost in izmenjavo informacij med policijo in upravo. Vsak postopek je treba vpisati v podatkovno bazo MDT v največ eni uri po opravljenem postopku.</p>
+<h3>Predloga za izpolnjevanje profila</h3>
+<pre>TIRALICA: [DA / NE]
+------------------
+PREJŠNJA IMENA OSEBE:
+------------------
+KAZENSKE TOČKE: [ŠT. TRENUTNIH KT / 18]
+------------------
+PROMETNE KONTROLE: [DATUM DOGODKA - KAJ STE MU PODELILI + RAZLOG - PRIIMEK, IME POLICISTA]
+------------------
+ZADNJA SPREMEMBA PROFILA: [DATUM ZADNJE SPREMEMBE]</pre>
+<h3>Predloga za izpolnjevanje poročil</h3>
+<pre>PODATKI O DOGODKU
+-----------------------------
+ČAS IN KRAJ:
+DATUM:
+DRŽAVA:
+
+PODATKI O KRŠITELJU
+-----------------------------
+IME:
+PRIIMEK:
+DATUM ROJSTVA:
+
+PODATKI O POLICISTU
+-----------------------------
+IME:
+PRIIMEK:
+ENOTA:
+PODPIS:
+
+DODATNI PODATKI
+-----------------------------
+POROČILO O DOGODKU:
+ZAPLENJENO:
+KAZEN:
+OPOMBE:</pre>
+<p>Pri pisanju poročila morate biti natančni in dosledni. V poročilu čim bolj natančno in jasno opišite, kaj se je zgodilo, kje in kdaj se je zgodilo, kdo je bil vpleten.</p>
+<p>Zapišite vse pomembne informacije, ki so se zgodile med incidentom. Pomnite, da več napišete tem bolje je.</p>
+</section>
+
+<section id="prisilna" data-t="Prisilna sredstva">
+<h2>Prisilna sredstva</h2>
+<p>Policist mora vedno uporabiti najmanjšo potrebno silo, ki je dovolj za dosego zakonitega cilja. Sila se stopnjuje postopoma in se mora sorazmerno prilagajati ogroženosti situacije.</p>
+<p>Na piramidi je razvidno kako se stopnjuje uporaba prisilnih sredstev (od dna do vrha). Klikni stopnjo za podrobnosti.</p>
+<div class="pyr">
+<div class="tri" id="tri" role="group" aria-label="Piramida prisilnih sredstev"></div>
+<div id="lvls">
+<div class="lvl on" id="l1"><h3>1. Opozorilo / prošnja</h3><p>„Prosim, da upoštevate ukaz in prenehate s kršitvijo.“</p></div>
+<div class="lvl" id="l2"><h3>2. Ukaz</h3><p>Jasen in odločen ukaz osebi.</p><p>„Policija! Ustavite se in upoštevajte ukaz!“</p></div>
+<div class="lvl" id="l3"><h3>3. Fizična sila</h3><p>Uporabi se, kadar oseba ne upošteva ukazov in je potrebno nadaljnje ukrepanje.</p></div>
+<div class="lvl" id="l4"><h3>4. Pendrek</h3><p>Uporabi se pri aktivnem upiranju ali kadar je potrebno osebo fizično obvladati.</p></div>
+<div class="lvl" id="l5"><h3>5. Tazer</h3><p>Uporabi se pri nadaljnjem upiranju oziroma kadar milejši ukrepi niso učinkoviti.</p></div>
+<div class="lvl" id="l6"><h3>6. Strelno orožje</h3><p>Uporaba je dovoljena <strong>le ob neposredni življenjski ogroženosti</strong>, kadar oseba z orožjem ali na drug način neposredno ogroža življenje policista ali druge osebe.</p></div>
+</div>
+</div>
+</section>
+
+<section id="rop" data-t="ROP">
+<h2>ROP</h2>
+<h3>Postopek priprave na ROP objekta</h3>
+<ul>
+<li>Takoj ob prijavi ropa se na kraj napotita vsaj dve patrulji, ki območje zapreta.</li>
+<li>Ostale patrulje se razporedijo okoli objekta in zavarujejo dodatne izhode.</li>
+<li>Pred odhodom preverijo opremo (oprema za rop, dodatna strelna orožja, radijske postaje ipd.).</li>
+<li>Policisti se razporedijo glede na načrt in po prihodu na kraj upoštevajo navodila vodje.</li>
+</ul>
+<h3>Organizacija na lokaciji ropa</h3>
+<ul>
+<li>Na ropu imajo absolutno prednost policisti, ki so za to posebej usposobljeni. (S.W.A.T.)</li>
+<li>Na lokaciji se policisti razporedijo tako, da pokrijejo vse smeri dostopa.</li>
+<li>Splošna policija postavi betonske ali lesene barikade, ki preprečijo dostop vozil in oseb do območja ropa.</li>
+<li>Patrulje se postavijo za barikadami, da so zaščitene pred ognjem ter imajo pregled nad objektom.</li>
+<li><strong>V sam objekt vstopi le S.W.A.T Team.</strong></li>
+</ul>
+</section>
+<div class="empty hidden" id="empty">Ni zadetkov. Poskusi drug iskalni niz.</div>
+</main>
+</div>
+<button id="top" type="button" aria-label="Nazaj na vrh">Na vrh</button>
+<script>
+(function(){
+var secs=[].slice.call(document.querySelectorAll("section")),nav=document.getElementById("nav");
+var h='<a href="#uvod">Uvod</a>';
+secs.forEach(function(s){h+='<a href="#'+s.id+'" data-for="'+s.id+'">'+s.dataset.t+'</a>'});
+nav.innerHTML=h;
+var q=document.getElementById("q"),empty=document.getElementById("empty");
+function esc(s){return s.replace(/[.*+?^${}()|[\]\\]/g,"\\$&")}
+function clear(){[].forEach.call(document.querySelectorAll("mark"),function(m){var p=m.parentNode;p.replaceChild(document.createTextNode(m.textContent),m);p.normalize()})}
+function mark(node,re){
+ if(node.nodeType===3){var m=node.nodeValue.match(re);if(m){var i=m.index,r=node.splitText(i);r.splitText(m[0].length);var k=document.createElement("mark");k.textContent=r.nodeValue;r.parentNode.replaceChild(k,r)}}
+ else if(node.nodeType===1&&node.tagName!=="MARK"&&node.tagName!=="SCRIPT"){[].slice.call(node.childNodes).forEach(function(c){mark(c,re)})}
+}
+q.addEventListener("input",function(){
+ clear();var v=q.value.trim(),n=0;
+ secs.forEach(function(s){
+  var ok=!v||s.textContent.toLowerCase().indexOf(v.toLowerCase())>-1;
+  s.classList.toggle("hidden",!ok);
+  nav.querySelector('[data-for="'+s.id+'"]').classList.toggle("off",!ok);
+  if(ok){n++;if(v&&v.length>1)mark(s,new RegExp(esc(v),"i"))}
+ });
+ empty.classList.toggle("hidden",n>0);
+});
+var names=["Opozorilo / prošnja!","Ukaz!","Fizična sila","Pendrek","Tazer","Strelno orožje"],tri=document.getElementById("tri"),btns=[];
+for(var i=5;i>=0;i--){(function(i){
+ var b=document.createElement("button");b.type="button";b.textContent=names[i];
+ var w=34+i*13;b.style.setProperty("--w",w+"%");b.style.setProperty("--c","0%");b.style.setProperty("--d","0%");
+ b.style.setProperty("--c",(i===5?"36%":"6%"));b.style.setProperty("--d","0%");
+ b.setAttribute("aria-pressed",i===0?"true":"false");
+ b.addEventListener("click",function(){
+  btns.forEach(function(x){x.setAttribute("aria-pressed","false")});b.setAttribute("aria-pressed","true");
+  [].forEach.call(document.querySelectorAll(".lvl"),function(l){l.classList.remove("on")});
+  document.getElementById("l"+(i+1)).classList.add("on")});
+ btns.push(b);tri.appendChild(b)})(i)}
+[].forEach.call(document.querySelectorAll(".cp"),function(b){b.addEventListener("click",function(){
+ var c=b.parentNode.querySelector("code");
+ try{navigator.clipboard.writeText(c.textContent).then(function(){b.textContent="Kopirano";setTimeout(function(){b.textContent="Kopiraj"},1500)},function(){sel(c)})}catch(e){sel(c)}
+ function sel(n){var r=document.createRange();r.selectNodeContents(n);var s=getSelection();s.removeAllRanges();s.addRange(r)}
+})});
+document.getElementById("top").addEventListener("click",function(){window.scrollTo({top:0})});
+})();
+</script>
+</body>
+</html>
